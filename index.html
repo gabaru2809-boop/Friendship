@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Best Friend</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background: #000; overflow: hidden; font-family: 'Poppins', sans-serif;
+        }
+        canvas { display: block; position: absolute; }
+        .content {
+            position: relative; z-index: 10; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; height: 100vh;
+            text-align: center; color: white; padding: 20px;
+        }
+        .animate-text {
+            opacity: 0; transform: translateY(20px);
+            transition: all 1.5s ease-out; text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+        .show { opacity: 1; transform: translateY(0); }
+        h1 { font-size: 3.5rem; letter-spacing: 5px; margin-bottom: 10px; }
+        p { font-size: 1.2rem; color: #bbb; }
+        .memory-text {
+            font-size: 1.8rem; color: #ff2d55; margin: 40px 0;
+            min-height: 80px; font-style: italic; text-shadow: 0 0 20px #ff2d55;
+            max-width: 800px; line-height: 1.5;
+        }
+        #next-btn {
+            padding: 12px 30px; background: transparent; border: 2px solid white;
+            color: white; font-size: 1rem; cursor: pointer; border-radius: 50px;
+            transition: 0.5s; outline: none; box-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+        #next-btn:hover { background: white; color: black; box-shadow: 0 0 30px white; }
+    </style>
+</head>
+<body onclick="startAmbient()">
+
+    <!-- 1. Ambient Background Music (Soft) -->
+    <audio id="ambientMusic" loop>
+        <source src="/music/separated_music_Agar_Tum_Saath_Ho__Slowed___Reverb____Arijit_Singh__Alka_Yagnik_MP3_160K_.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 2. Main Song (Starts on Button Click) -->
+    <audio id="mainSong" loop>
+        <source src="/music/(Lyrics) - Tera Yaar Hoon Main _ Arijit Singh __(MP3_160K).mp3" type="audio/mpeg">
+    </audio>
+
+    <canvas id="stars"></canvas>
+    
+    <div class="content">
+        <h1 class="animate-text" id="heading">14 Years of Us...</h1>
+        <p class="animate-text" id="message">Dosti taqat se nahi, waqt aur bharose se banti hai.</p>
+        <div id="memory-display" class="memory-text"></div>
+        <button id="next-btn">Humari Yaadein Dekho</button>
+    </div>
+
+    <script>
+        const ambient = document.getElementById('ambientMusic');
+        const mainSong = document.getElementById('mainSong');
+        let ambientStarted = false;
+
+        // Function to start soft music on first click anywhere
+        function startAmbient() {
+            if (!ambientStarted) {
+                ambient.play().catch(e => console.log("Waiting for interaction"));
+                ambientStarted = true;
+            }
+        }
+
+        // Star Background
+        const canvas = document.getElementById('stars');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let starsArray = [];
+        for (let i = 0; i < 150; i++) {
+            starsArray.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, size: Math.random() * 2, speed: Math.random() * 0.5 });
+        }
+        function animateStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'white';
+            starsArray.forEach(s => {
+                ctx.beginPath(); ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2); ctx.fill();
+                s.y += s.speed; if (s.y > canvas.height) s.y = 0;
+            });
+            requestAnimationFrame(animateStars);
+        }
+        animateStars();
+
+        window.onload = () => {
+            setTimeout(() => document.getElementById('heading').classList.add('show'), 500);
+            setTimeout(() => document.getElementById('message').classList.add('show'), 1500);
+        };
+
+        const memories = [
+"मैं थोड़ा चुप हूँ, पर मैं खत्म नहीं हुआ हूँ।",
+"ज़िंदगी बहुत छोटी है नफरत और दूरियों के लिए।",
+"14 साल का हर एक लम्हा मेरी रूह में बसा है।",
+"मैं हमेशा तुम्हारा इंतज़ार करूँगा, चाहे तुम न आओ।",
+"दोस्ती में कोई अमीर-गरीब या सुंदर-बदसूरत नहीं होता।",
+"मुझे पता है एक दिन तुम्हें इस दोस्ती की कीमत समझ आएगी।",
+"मैंने अपनी हर छोटी खुशी सबसे पहले तुम्हारे साथ बाटी",
+"तुम्हारी इस बेरुखी ने मुझे अंदर से तोड़ दिया है।",
+"मैं आज भी तुम्हारे एक मैसेज का इंतज़ार करता हूँ",
+"हमारी दोस्ती वो कहानी है जिसे पूरा होना चाहिए था।",
+"तुम्हें नए दोस्त मुबारक हों, पर पुराना याद रखना।",
+"मैं तुम्हारा दुश्मन कभी नहीं बन पाऊंगा।",
+"14 साल... एक पूरी पीढ़ी बदल जाती है इतने वक्त में।",
+"मैं तुम्हारे लिए हमेशा वही 'पतला' और 'अजीब' दोस्त रहूँगा।",
+"रिश्ते खून के नहीं, एहसास के होते हैं।",
+"तुम्हें याद है वो हमारी आखिरी हंसी?",
+"मैंने तुम्हें हमेशा अपनी दुनिया माना।",
+"ज़िंदगी के हर मोड़ पर तुम्हारी कमी खलेगी।",
+"दोस्ती खोना सबसे बड़ा नुकसान होता है।",
+"मैं आज भी उन्हीं गलियों से गुज़रता हूँ जहाँ हम मिलते थे।",
+"तुम्हें खुश देखकर मेरा दिल आज भी मुस्कुराता है।",
+"काश ये सब महज़ एक बुरा सपना होता।",
+"14 साल का सफर, और एक अधूरा अलविदा।",
+"मैंने हमेशा तुम्हारे भले की ही बात सोची।",
+"दोस्ती का रिश्ता हर चीज़ से ऊपर होता है।",
+"पढ़ते-पढ़ते थक गई होगी न? बस ये याद रखना...", "तुम्हारा दोस्त, B*A**S* G**R"
+        ];
+
+        let index = 0;
+        const btn = document.getElementById('next-btn');
+        const display = document.getElementById('memory-display');
+
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation(); // Prevents body click from triggering
+
+            // STOP ambient music and START main song
+            ambient.pause();
+            if (mainSong.paused) {
+                mainSong.play();
+            }
+
+            if (index < memories.length) {
+                display.style.opacity = 0;
+                setTimeout(() => {
+                    display.innerHTML = "";
+                    let text = memories[index];
+                    let i = 0;
+                    
+                    if (index === memories.length - 1) {
+                        display.style.color = "#00ffcc";
+                        display.style.fontSize = "3rem";
+                        btn.style.display = "none";
+                    }
+
+                    function typeWriter() {
+                        if (i < text.length) {
+                            display.innerHTML += text.charAt(i);
+                            i++;
+                            setTimeout(typeWriter, 50);
+                        }
+                    }
+                    typeWriter();
+                    display.style.opacity = 1;
+                    index++;
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>
